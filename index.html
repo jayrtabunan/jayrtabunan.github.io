@@ -20,6 +20,39 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="projects.css">
   <script src="script.js" defer></script>
+  <style>
+
+/* Certificates and diploma preview cards */
+.credentials-area{display:block}
+.credentials-intro{max-width:660px;margin-bottom:30px}
+.credentials-intro .section-intro{margin-top:18px;color:#64788b}
+.certificate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.certificate-card{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:start;padding:20px;background:#fff;border:1px solid #dce5ed;border-radius:9px;box-shadow:0 6px 22px #1b385008;min-width:0}
+.certificate-mark{width:50px;height:50px;border-radius:9px;display:grid;place-items:center;background:#edf4fa;border:1px solid #d8e6f0;color:#356b96;font:700 13px 'DM Mono',monospace}
+.certificate-copy{min-width:0}
+.certificate-type{font:500 9px 'DM Mono',monospace;letter-spacing:.12em;color:#6688a5;margin:1px 0 6px}
+.certificate-copy h3{font:700 16px 'Manrope',sans-serif;color:#183650;line-height:1.35;margin:0 0 5px;overflow-wrap:anywhere}
+.certificate-copy>p:last-child{font-size:11px;line-height:1.6;color:#64788b;margin:0}
+.certificate-preview{grid-column:2;display:inline-flex;align-items:center;gap:9px;justify-self:start;margin-top:5px;padding:8px 12px;border:1px solid #8db5d5;border-radius:5px;color:#245b84;background:#f3f8fc;font:600 10px 'DM Mono',monospace;text-underline-offset:3px;transition:background .15s,border-color .15s}
+.certificate-preview:hover{background:#e7f1f8;border-color:#5f96bf;text-decoration:underline}
+.certificate-preview:focus-visible{outline:3px solid #b77719;outline-offset:3px}
+.education-document{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:35px;padding:23px 25px;background:#edf3f8;border:1px solid #d7e3ec;border-radius:9px}
+.education-copy .eyebrow{margin:0 0 8px}
+.education-copy h3{font:700 17px 'Manrope',sans-serif;color:#183650;margin:0 0 5px}
+.education-copy p:last-child{font-size:12px;color:#65798b;margin:0}
+.education-action{display:flex;align-items:flex-end;flex-direction:column;gap:8px;flex-shrink:0}
+.education-action .certificate-preview{grid-column:auto;margin:0}
+.document-label{font:500 9px 'DM Mono',monospace;letter-spacing:.12em;color:#6688a5}
+.credentials-note{font-size:10px;line-height:1.7;color:#7c8e9f;margin:16px 0 0}
+@media(max-width:680px){
+ .certificate-grid{grid-template-columns:1fr}
+ .certificate-card{padding:17px;gap:12px}
+ .certificate-copy h3{font-size:15px}
+ .education-document{align-items:flex-start;flex-direction:column;padding:20px;gap:16px}
+ .education-action{align-items:flex-start}
+}
+
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -34,7 +67,7 @@
       </button>
       <nav class="nav" id="primary-nav" aria-label="Main navigation">
         <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
-        <a href="#experience">Experience</a><a href="#credentials">Training</a><a href="#resume">Resume</a><a class="nav-cta" href="#contact">Contact</a>
+        <a href="#experience">Experience</a><a href="#credentials">Certificates</a><a href="#resume">Resume</a><a class="nav-cta" href="#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -135,32 +168,6 @@
             <div class="project-body"><div class="project-meta"><span>APPLICATION SUPPORT</span><span>PRACTICE SCENARIO</span></div><h3>Application troubleshooting</h3><p>Walk through a fictional sign-in issue, covering scope, access checks, safe evidence gathering, escalation, and user verification.</p><div class="project-footer"><span>Support process</span><a class="project-link" href="projects/application-support.html" aria-label="Open application support practice scenario">View walkthrough ↗</a></div><a class="project-download" href="assets/project-samples/application-support-practice-scenario.md" download>Download practice notes ↓</a></div>
           </article>
         </div>
-        <section class="work-snapshots" id="work-snapshots" aria-labelledby="work-snapshots-title">
-          <div class="work-snapshots-heading">
-            <p class="eyebrow eyebrow-dark">WORK AREAS</p>
-            <h3 id="work-snapshots-title">Examples of my day-to-day work</h3>
-            <p class="section-intro dark-intro">The screenshots below are recreated portfolio examples based on the work areas I handle. They use fictional records and do not reproduce any workplace spreadsheet, conversation, or live system screen.</p>
-          </div>
-          <div class="snapshot-grid">
-            <figure class="snapshot-card">
-              <img src="assets/work-snapshots/data-validation-mockup.png" alt="Synthetic spreadsheet showing source and staging row counts, variance checks, and one item marked for review" loading="lazy" width="1600" height="900">
-              <figcaption><strong>Data validation & row comparison</strong><span>Checking source and staging totals, identifying variances, and flagging records for review.</span></figcaption>
-            </figure>
-            <figure class="snapshot-card">
-              <img src="assets/work-snapshots/report-consolidation-mockup.png" alt="Synthetic monthly operations report with area totals and a summary chart" loading="lazy" width="1600" height="900">
-              <figcaption><strong>Consolidation & reporting</strong><span>Combining period-based figures, summarizing activity by area, and presenting a chart for review.</span></figcaption>
-            </figure>
-            <figure class="snapshot-card">
-              <img src="assets/work-snapshots/spreadsheet-tracking-mockup.png" alt="Synthetic spreadsheet tracker with record IDs, dates, statuses, reference values, and example lookup formulas" loading="lazy" width="1600" height="900">
-              <figcaption><strong>Excel & Google Sheets</strong><span>Using structured tables, lookups, and summary views to organize and check data.</span></figcaption>
-            </figure>
-            <figure class="snapshot-card">
-              <img src="assets/work-snapshots/application-support-chat-mockup.png" alt="Fictional application support conversation showing issue clarification and safe information handling" loading="lazy" width="1600" height="900">
-              <figcaption><strong>Application support communication</strong><span>Clarifying reported issues, collecting safe diagnostic details, and guiding the next support step.</span></figcaption>
-            </figure>
-          </div>
-          <p class="snapshot-note">All visuals are recreated for this portfolio with sample data. They are not screenshots or exports from CARD, INC. or any employer system.</p>
-        </section>
         <div class="project-callout"><div><strong>About these samples</strong><p>They are independent demonstrations created for this portfolio using synthetic records. They are not CARD production files, incidents, or system exports.</p></div><span class="callout-mark" aria-hidden="true">↗</span></div>
         <p class="project-disclaimer">I keep workplace descriptions general. These public examples use fictional data and do not include company, employee, member, or internal system information.</p>
       </div>
@@ -183,13 +190,53 @@
     </section>
 
     <section class="section section-light credentials-section" id="credentials">
-      <div class="container credentials-grid">
-        <div><p class="eyebrow eyebrow-dark">PROFESSIONAL DEVELOPMENT</p><h2>Training &<br><span class="heading-accent">certificates.</span></h2><p class="section-intro dark-intro">Training and certificates documented in my previous resume.</p></div>
-        <div class="credentials-list">
-          <article><span>01</span><div><h3>UI/UX for Web and Mobile with Figma</h3><p>Certificate of Completion</p></div></article>
-          <article><span>02</span><div><h3>MicroSourcing Careers Program Training</h3><p>August 1–31, 2018 · Customer communication, vocabulary and grammar exercises, pronunciation, accent training, and customer interaction practice</p></div></article>
-          <article><span>03</span><div><h3>Department of Environment and Natural Resources</h3><p>Certificate of Completion · On-the-Job Training</p></div></article>
+      <div class="container credentials-area">
+        <div class="credentials-intro">
+          <p class="eyebrow eyebrow-dark">PROFESSIONAL DEVELOPMENT</p>
+          <h2>Training &amp;<br><span class="heading-accent">certificates.</span></h2>
+          <p class="section-intro dark-intro">A selection of certificates and workshops I have completed. Select <strong>Preview PDF</strong> to view each document in your browser.</p>
         </div>
+
+        <div class="certificate-grid" aria-label="Certificates">
+          <article class="certificate-card">
+            <div class="certificate-mark" aria-hidden="true">AWS</div>
+            <div class="certificate-copy"><p class="certificate-type">WORKSHOP CERTIFICATE</p><h3>AWS Terraform Workshop</h3><p>Cloud infrastructure and Terraform workshop.</p></div>
+            <a class="certificate-preview" href="assets/certificates/AWS%20Terraform%20Workshop.pdf" target="_blank" rel="noopener noreferrer" aria-label="Preview AWS Terraform Workshop certificate PDF">Preview PDF <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="certificate-card">
+            <div class="certificate-mark" aria-hidden="true">FG</div>
+            <div class="certificate-copy"><p class="certificate-type">CERTIFICATE</p><h3>Figma Certificate</h3><p>Figma-related design training certificate.</p></div>
+            <a class="certificate-preview" href="assets/certificates/Figma_Certificate.pdf" target="_blank" rel="noopener noreferrer" aria-label="Preview Figma certificate PDF">Preview PDF <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="certificate-card">
+            <div class="certificate-mark" aria-hidden="true">MS</div>
+            <div class="certificate-copy"><p class="certificate-type">CERTIFICATE</p><h3>MicroSourcing</h3><p>Certificate issued by MicroSourcing.</p></div>
+            <a class="certificate-preview" href="assets/certificates/Microsourcing.pdf" target="_blank" rel="noopener noreferrer" aria-label="Preview MicroSourcing certificate PDF">Preview PDF <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="certificate-card">
+            <div class="certificate-mark" aria-hidden="true">한</div>
+            <div class="certificate-copy"><p class="certificate-type">LANGUAGE CERTIFICATE</p><h3>Korean Language Certificate</h3><p>Certificate for Korean language study.</p></div>
+            <a class="certificate-preview" href="assets/certificates/Korean%20Language%20Certificate.pdf" target="_blank" rel="noopener noreferrer" aria-label="Preview Korean Language certificate PDF">Preview PDF <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="certificate-card">
+            <div class="certificate-mark" aria-hidden="true">KF</div>
+            <div class="certificate-copy"><p class="certificate-type">SKILLS CERTIFICATE</p><h3>Kitchen Fundamentals Certificate</h3><p>Certificate covering kitchen fundamentals.</p></div>
+            <a class="certificate-preview" href="assets/certificates/Kitchen%20fundamentals%20certificate.pdf" target="_blank" rel="noopener noreferrer" aria-label="Preview Kitchen Fundamentals certificate PDF">Preview PDF <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+
+        <div class="education-document">
+          <div class="education-copy">
+            <p class="eyebrow eyebrow-dark">EDUCATION</p>
+            <h3>Bachelor of Science in Information Technology</h3>
+            <p>Cagayan State University · 2014–2018</p>
+          </div>
+          <div class="education-action">
+            <span class="document-label">DIPLOMA · PDF</span>
+            <a class="certificate-preview" href="assets/diploma/JAYR_TABUNAN_Diploma.pdf" target="_blank" rel="noopener noreferrer" aria-label="Preview Cagayan State University diploma PDF">Preview Diploma PDF <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <p class="credentials-note">PDF previews open in a new browser tab. The documents will appear once the matching PDF files are uploaded to the folders listed in the upload guide.</p>
       </div>
     </section>
 
