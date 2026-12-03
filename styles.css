@@ -90,6 +90,102 @@
 }
 
 
+/* Slightly larger profile photo: desktop 96px, mobile 82px */
+.hero-profile-photo {
+  flex-basis: 96px;
+  width: 96px;
+  height: 96px;
+}
+
+@media (max-width: 680px) {
+  .hero-profile-photo {
+    flex-basis: 82px;
+    width: 82px;
+    height: 82px;
+  }
+}
+
+
+/* Desktop and general section spacing */
+.section {
+  padding: 78px 0;
+}
+
+.hero {
+  padding: 80px 0 24px;
+}
+
+.hero-grid {
+  min-height: 400px;
+}
+
+.section-heading {
+  margin-bottom: 32px;
+}
+
+.skill-card {
+  min-height: 0;
+}
+
+.systems-panel {
+  margin-bottom: 32px;
+  padding: 20px 22px;
+}
+
+.work-snapshots {
+  margin: 36px 0 20px;
+}
+
+.timeline-item {
+  padding-bottom: 28px;
+}
+
+.contact-section {
+  padding: 68px 0;
+}
+
+/* Mobile spacing */
+@media (max-width: 680px) {
+  .section {
+    padding: 54px 0;
+  }
+
+  .hero {
+    padding: 62px 0 20px;
+  }
+
+  .hero-grid {
+    min-height: 0;
+  }
+
+  .hero-visual {
+    height: 260px;
+    margin-top: 12px;
+  }
+
+  .hero-actions {
+    margin: 22px 0 28px;
+  }
+
+  .section-heading {
+    margin-bottom: 26px;
+  }
+
+  .systems-panel {
+    padding: 18px 15px;
+    margin-bottom: 28px;
+  }
+
+  .work-snapshots {
+    margin-top: 30px;
+  }
+
+  .contact-section {
+    padding: 54px 0;
+  }
+}
+
+
 /* ========================================
    LAPTOP / DESKTOP VIEW
    Screens wider than 1024px
@@ -243,88 +339,5 @@
 
   .tools-category-heading {
     margin-top: 22px;
-  }
-}
-
-
-
-/* Reduced excess whitespace across the portfolio */
-
-/* Desktop and general section spacing */
-.section {
-  padding: 78px 0;
-}
-
-.hero {
-  padding: 80px 0 24px;
-}
-
-.hero-grid {
-  min-height: 400px;
-}
-
-.section-heading {
-  margin-bottom: 32px;
-}
-
-.skill-card {
-  min-height: 0;
-}
-
-.systems-panel {
-  margin-bottom: 32px;
-  padding: 20px 22px;
-}
-
-.work-snapshots {
-  margin: 36px 0 20px;
-}
-
-.timeline-item {
-  padding-bottom: 28px;
-}
-
-.contact-section {
-  padding: 68px 0;
-}
-
-/* Mobile spacing */
-@media (max-width: 680px) {
-  .section {
-    padding: 54px 0;
-  }
-
-  .hero {
-    padding: 62px 0 20px;
-  }
-
-  .hero-grid {
-    min-height: 0;
-  }
-
-  .hero-visual {
-    height: 260px;
-    margin-top: 12px;
-  }
-
-  .hero-actions {
-    margin: 22px 0 28px;
-  }
-
-  .section-heading {
-    margin-bottom: 26px;
-  }
-
-  .systems-panel {
-    padding: 18px 15px;
-    margin-bottom: 28px;
-  }
-
-  .work-snapshots {
-    margin-top: 30px;
-  }
-
-  .contact-section {
-    padding: 54px 0;
   }
 }
