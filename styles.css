@@ -89,24 +89,163 @@
   .hero-profile-specialty{font-size:8px}
 }
 
-/* Slightly larger profile photo: desktop 96px, mobile 82px */
-.hero-profile-photo {
-  flex-basis: 96px;
-  width: 96px;
-  height: 96px;
+
+/* ========================================
+   LAPTOP / DESKTOP VIEW
+   Screens wider than 1024px
+======================================== */
+
+@media (min-width: 1025px) {
+
+  /* Profile photo */
+  .hero-profile-photo {
+    flex-basis: 120px;
+    width: 120px;
+    height: 120px;
+  }
+
+  /* Larger section spacing */
+  .section {
+    padding: 110px 0;
+  }
+
+  /* Hero area */
+  .hero {
+    padding: 115px 0 35px;
+  }
+
+  .hero-grid {
+    min-height: 500px;
+    gap: 65px;
+  }
+
+  .hero-visual {
+    height: 430px;
+  }
+
+  /* Larger section headings */
+  .section h2 {
+    font-size: 52px;
+  }
+
+  .section-heading {
+    margin-bottom: 50px;
+  }
+
+  /* Larger content cards */
+  .skill-card {
+    padding: 30px 25px;
+  }
+
+  .project-body {
+    padding: 25px;
+  }
+
+  .systems-panel {
+    padding: 30px;
+  }
+
+  .tools-category-heading {
+    margin-top: 32px;
+  }
+
+  /* Wider content layout */
+  .container {
+    width: min(1240px, calc(100% - 80px));
+  }
 }
 
+
+/* ========================================
+   TABLET VIEW
+   Screens 681px to 1024px
+======================================== */
+
+@media (min-width: 681px) and (max-width: 1024px) {
+
+  .hero-profile-photo {
+    flex-basis: 100px;
+    width: 100px;
+    height: 100px;
+  }
+
+  .section {
+    padding: 85px 0;
+  }
+
+  .hero {
+    padding: 90px 0 30px;
+  }
+
+  .hero-grid {
+    min-height: 430px;
+    gap: 25px;
+  }
+
+  .section h2 {
+    font-size: 42px;
+  }
+
+  .tools-category-heading {
+    margin-top: 28px;
+  }
+}
+
+
+/* ========================================
+   MOBILE VIEW
+   Screens up to 680px
+======================================== */
+
 @media (max-width: 680px) {
+
   .hero-profile-photo {
     flex-basis: 82px;
     width: 82px;
     height: 82px;
   }
+
+  .section {
+    padding: 54px 0;
+  }
+
+  .hero {
+    padding: 62px 0 20px;
+  }
+
+  .hero-grid {
+    min-height: 0;
+  }
+
+  .hero-visual {
+    height: 260px;
+  }
+
+  .section h2 {
+    font-size: clamp(32px, 8vw, 38px);
+  }
+
+  .section-heading {
+    margin-bottom: 26px;
+  }
+
+  .skill-card {
+    padding: 20px;
+  }
+
+  .project-body {
+    padding: 18px;
+  }
+
+  .systems-panel {
+    padding: 18px 15px;
+  }
+
+  .tools-category-heading {
+    margin-top: 22px;
+  }
 }
 
-.tools-category-heading {
-  margin-top: 26px;
-}
 
 
 /* Reduced excess whitespace across the portfolio */
