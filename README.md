@@ -4,12 +4,18 @@ This repository contains my professional portfolio, career background, technical
 
 ## Technical demonstrations
 
-- **SQL reconciliation:** SQL Server and PostgreSQL examples comparing two synthetic record sets.
+- **SQL querying and reconciliation:** SQL Server and PostgreSQL examples using synthetic data.
 - **Excel reporting:** A sample workbook with XLOOKUP, summary formulas, and PivotTable setup guidance.
 - **CSV validation:** A synthetic CSV and Python script that checks required fields, duplicate IDs, dates, and amounts.
 - **Application support:** A fictional troubleshooting walkthrough and generic support-note template.
 
-All sample data is synthetic. The application-support example is a practice scenario, not an actual workplace incident. No CARD, INC. production data, member or employee records, credentials, or confidential screenshots are included.
+## Work snapshots
+
+The `assets/work-snapshots/` images are recreated visual examples based on work areas described in my portfolio: data validation, consolidation and reporting, spreadsheet tracking, and application-support communication. All figures, records, and messages are fictional. They are not screenshots from an employer's production systems.
+
+## Privacy
+
+No original workplace screenshots, customer/member information, employee names, internal chat messages, internal database objects, credentials, or confidential exports are included. The systems list on the portfolio should remain public only if disclosure is permitted by the employer.
 
 ## Contact
 
