@@ -1,0 +1,5 @@
+row_number,record_id,field,issue
+4,REC-003,transaction_date,Required value is missing
+5,REC-004,amount,Amount must be zero or greater
+6,REC-002,record_id,Duplicate record_id
+7,REC-006,unit_code,Required value is missing
