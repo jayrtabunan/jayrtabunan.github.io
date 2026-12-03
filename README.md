@@ -1,20 +1,21 @@
-# Jay-R Unite Tabunan — Portfolio Update
+# Jay-R Unite Tabunan — IT Portfolio
 
-## Files
-- `index.html` — updated portfolio page with email, LinkedIn, Facebook and resume links
-- `styles.css` — responsive design and styling
-- `script.js` — mobile navigation and footer year
-- `assets/Jay-R-Unite-Tabunan-Resume.pdf` — first-draft PDF resume
+This repository contains my professional portfolio, career background, technical skills, and independent technical demonstrations.
 
-## Upload to GitHub
-1. Open https://github.com/jayrtabunan/jayrtabunan.github.io
-2. In the repository root, choose Add file > Upload files.
-3. Upload `index.html`, `styles.css`, and `script.js` from this folder.
-4. Upload the `Jay-R-Unite-Tabunan-Resume.pdf` file into the existing `assets` folder. If `assets` does not exist, create it by uploading the PDF with the path `assets/Jay-R-Unite-Tabunan-Resume.pdf` (GitHub's web upload interface may require creating the folder first).
-5. Commit the changes to the `main` branch.
-6. Wait for GitHub Pages to deploy, then refresh https://jayrtabunan.github.io/
+## Technical demonstrations
 
-IMPORTANT:
-- The PDF is a first draft based only on the facts shared so far. It still contains prompts for employer name, employment dates, school, graduation year, and verified job achievements. Complete these before applying.
-- No real employer responsibilities or project outcomes have been invented.
-- Do not publish confidential workplace data, credentials, customer information, internal URLs, or proprietary source code.
+- **SQL reconciliation:** SQL Server and PostgreSQL examples comparing two synthetic record sets.
+- **Excel reporting:** A sample workbook with XLOOKUP, summary formulas, and PivotTable setup guidance.
+- **CSV validation:** A synthetic CSV and Python script that checks required fields, duplicate IDs, dates, and amounts.
+- **Application support:** A fictional troubleshooting walkthrough and generic support-note template.
+
+All sample data is synthetic. The application-support example is a practice scenario, not an actual workplace incident. No CARD, INC. production data, member or employee records, credentials, or confidential screenshots are included.
+
+## Contact
+
+- Email: jayrtabunan24@gmail.com
+- LinkedIn: https://www.linkedin.com/in/jayrtabunan/
+- GitHub: https://github.com/jayrtabunan
+- Portfolio: https://jayrtabunan.github.io/
+
+For local preview, open `index.html` in a browser. The static site uses relative links and works with GitHub Pages.
