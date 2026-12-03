@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102844">
+  <meta name="description" content="SQL samples using synthetic data to demonstrate reporting, time-zone conversion, data standardization, transaction review, and record reconciliation.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SQL Work Samples & Reconciliation | Jay-R Tabunan">
+  <meta property="og:description" content="SQL samples using synthetic data to demonstrate reporting, time-zone conversion, data standardization, transaction review, and record reconciliation.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <title>SQL Work Samples & Reconciliation | Jay-R Tabunan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../projects.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container nav-wrap">
+    <a class="brand" href="../index.html#home" aria-label="Jay-R Unite Tabunan home"><span class="brand-mark">JT</span><span>JAY-R TABUNAN<span class="brand-sub">IT PORTFOLIO</span></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="Main navigation"><a href="../index.html#about">About</a><a href="../index.html#skills">Skills</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#resume">Resume</a><a class="nav-cta" href="../index.html#contact">Contact</a></nav>
+  </div></header>
+  <main id="main" class="demo-main">
+    <section class="demo-hero"><div class="container">
+      <p class="eyebrow"><a href="../index.html#projects">PORTFOLIO</a> / TECHNICAL DEMONSTRATION</p>
+      <span class="demo-status">INDEPENDENT SAMPLE · SYNTHETIC DATA</span>
+      <h1>SQL querying, reporting & reconciliation</h1>
+      <p class="demo-lead">Examples of the SQL work I handle, including operational reporting, field standardization, transaction history review, and reconciliation. Every script on this page uses fictional tables and sample values.</p>
+      <div class="demo-actions"><a class="button button-primary" href="../assets/project-samples/sql-reconciliation-sqlserver.sql" download>Download SQL Server script ↓</a><a class="button button-secondary demo-back" href="../index.html#projects">Back to portfolio</a></div>
+    </div></section>
+    <section class="section section-light"><div class="container demo-content">
+<div class="demo-columns">
+  <article class="demo-panel"><p class="eyebrow eyebrow-dark">PURPOSE</p><h2>Compare two sets of records</h2><p>This sample uses a small source list and an imported list. A <code>FULL OUTER JOIN</code> keeps records that appear on either side, while a <code>CASE</code> expression labels the result.</p><ul class="demo-list"><li>Match records using a shared ID.</li><li>Compare source and imported amounts.</li><li>Identify missing and extra records.</li><li>Return a clear status for review.</li></ul></article>
+  <article class="demo-panel"><p class="eyebrow eyebrow-dark">TOOLS</p><h2>What it demonstrates</h2><div class="demo-tags"><span>SQL Server</span><span>PostgreSQL</span><span>CTE</span><span>FULL OUTER JOIN</span><span>CASE</span></div><p>The two scripts use the same synthetic records but are written for their respective database engines.</p></article>
+</div>
+<h2 class="demo-section-title">Example result</h2>
+<div class="table-scroll" role="region" aria-label="SQL reconciliation result table" tabindex="0"><table class="demo-table"><thead><tr><th>Record ID</th><th>Source amount</th><th>Imported amount</th><th>Status</th></tr></thead><tbody><tr><td>DEMO-001</td><td>1,200.00</td><td>1,200.00</td><td><span class="result-pill good">MATCH</span></td></tr><tr><td>DEMO-002</td><td>800.00</td><td>750.00</td><td><span class="result-pill warn">AMOUNT_MISMATCH</span></td></tr><tr><td>DEMO-003</td><td>500.00</td><td>—</td><td><span class="result-pill warn">MISSING_FROM_IMPORT</span></td></tr><tr><td>DEMO-004</td><td>—</td><td>300.00</td><td><span class="result-pill info">ONLY_IN_IMPORT</span></td></tr></tbody></table></div>
+<h2 class="demo-section-title">How to run it</h2>
+<ol class="demo-steps"><li>Open the script that matches your database engine.</li><li>Run it in a test query window or a local development database.</li><li>Review the four statuses and change the sample values to test other cases.</li></ol>
+<div class="code-panel"><div class="code-panel-head"><span>SQL SERVER · QUERY OVERVIEW</span><button type="button" class="copy-button" data-copy-target="sql-overview">Copy example</button></div><pre><code id="sql-overview">WITH reconciliation AS (
+    SELECT
+        COALESCE(src.record_id, imp.record_id) AS record_id,
+        src.source_amount,
+        imp.imported_amount,
+        CASE
+            WHEN src.record_id IS NULL THEN 'ONLY_IN_IMPORT'
+            WHEN imp.record_id IS NULL THEN 'MISSING_FROM_IMPORT'
+            WHEN src.source_amount &lt;&gt; imp.imported_amount THEN 'AMOUNT_MISMATCH'
+            ELSE 'MATCH'
+        END AS reconciliation_status
+    FROM @SourceData AS src
+    FULL OUTER JOIN @ImportedData AS imp
+        ON imp.record_id = src.record_id
+)
+SELECT * FROM reconciliation;</code></pre></div>
+<div class="download-grid"><a class="download-tile" href="../assets/project-samples/sql-reconciliation-sqlserver.sql" download><strong>SQL Server script</strong><span>Download .sql ↧</span></a><a class="download-tile" href="../assets/project-samples/sql-reconciliation-postgresql.sql" download><strong>PostgreSQL query</strong><span>Download .sql ↧</span></a></div>
+<p class="demo-note">This is a standalone practice example written with fictional IDs and amounts. It is not copied from a CARD database or production report.</p>
+
+<h2 class="demo-section-title">Examples based on the SQL work I do</h2>
+<p class="demo-intro">The screenshots shared for this portfolio show PostgreSQL work in DBeaver and SQL Server query work. The original screenshots contain internal database details and personal records, so they are not published here. The examples below use fictional schemas and synthetic rows while demonstrating similar SQL techniques.</p>
+
+<article class="demo-panel demo-sql-panel">
+  <p class="eyebrow eyebrow-dark">POSTGRESQL · OPERATIONAL REPORTING</p>
+  <h2>Branch status and Manila-time reporting</h2>
+  <p>This example joins branch and office reference data, converts a status timestamp from UTC to Asia/Manila time, applies a date filter, and formats the status as Open or Closed.</p>
+  <div class="demo-tags"><span>JOIN</span><span>CASE</span><span>AT TIME ZONE</span><span>TO_CHAR</span><span>DATE FILTER</span></div>
+  <div class="code-panel"><div class="code-panel-head"><span>POSTGRESQL · SYNTHETIC EXAMPLE</span><button type="button" class="copy-button" data-copy-target="postgres-ops-overview">Copy example</button></div><pre><code id="postgres-ops-overview">/*
+  PostgreSQL sample: branch status reporting with a local-time display.
+  All table names and rows are fictional and generated in this query.
+  No production database or workplace schema is referenced.
+
+  Demonstrates:
+    - CASE expressions for readable status labels
+    - Filtering a timestamp range
+    - JOINs between branch and office reference data
+    - UTC-to-Asia/Manila time conversion
+    - Ordering the final report
+*/
+WITH office_demo (office_id, region_name, area_name) AS (
+    VALUES
+        (1, &#x27;Region A&#x27;, &#x27;Area 01&#x27;),
+        (2, &#x27;Region B&#x27;, &#x27;Area 02&#x27;),
+        (3, &#x27;Region C&#x27;, &#x27;Area 03&#x27;)
+),
+branch_demo (
+    branch_code,
+    branch_name,
+    office_id,
+    is_open,
+    status_changed_at_utc
+) AS (
+    VALUES
+        (&#x27;BR-001&#x27;, &#x27;Demo Branch 01&#x27;, 1, TRUE,  TIMESTAMP &#x27;2026-12-01 00:45:00&#x27;),
+        (&#x27;BR-002&#x27;, &#x27;Demo Branch 02&#x27;, 2, FALSE, TIMESTAMP &#x27;2026-12-01 07:15:00&#x27;),
+        (&#x27;BR-003&#x27;, &#x27;Demo Branch 03&#x27;, 3, TRUE,  TIMESTAMP &#x27;2026-12-01 14:20:00&#x27;)
+),
+branch_report AS (
+    SELECT
+        office.region_name,
+        office.area_name,
+        branch.branch_code,
+        branch.branch_name,
+        CASE
+            WHEN branch.is_open THEN &#x27;Open&#x27;
+            ELSE &#x27;Closed&#x27;
+        END AS branch_status,
+        (branch.status_changed_at_utc AT TIME ZONE &#x27;UTC&#x27;)
+            AT TIME ZONE &#x27;Asia/Manila&#x27; AS status_changed_at_ph
+    FROM branch_demo AS branch
+    INNER JOIN office_demo AS office
+        ON office.office_id = branch.office_id
+    WHERE branch.status_changed_at_utc &gt;= TIMESTAMP &#x27;2026-12-01 00:00:00&#x27;
+      AND branch.status_changed_at_utc &lt;  TIMESTAMP &#x27;2026-12-02 00:00:00&#x27;
+)
+SELECT
+    region_name,
+    area_name,
+    branch_code,
+    branch_name,
+    branch_status,
+    TO_CHAR(status_changed_at_ph, &#x27;FMMonth DD, YYYY HH12:MI AM&#x27;) AS status_changed_ph
+FROM branch_report
+ORDER BY status_changed_at_ph ASC;</code></pre></div>
+  <div class="table-scroll" role="region" aria-label="Synthetic PostgreSQL branch status results" tabindex="0"><table class="demo-table"><thead><tr><th>Branch code</th><th>Region</th><th>Area</th><th>Status</th><th>Updated (PHT)</th></tr></thead><tbody><tr><td>BR-001</td><td>Region A</td><td>Area 01</td><td>Open</td><td>December 01, 2026 08:45 AM</td></tr><tr><td>BR-002</td><td>Region B</td><td>Area 02</td><td>Closed</td><td>December 01, 2026 03:15 PM</td></tr><tr><td>BR-003</td><td>Region C</td><td>Area 03</td><td>Open</td><td>December 01, 2026 10:20 PM</td></tr></tbody></table></div>
+</article>
+
+<article class="demo-panel demo-sql-panel">
+  <p class="eyebrow eyebrow-dark">MICROSOFT SQL SERVER · DATA PREPARATION</p>
+  <h2>Field mapping and data standardization</h2>
+  <p>This example uses a table variable to show how source values can be mapped to a consistent output: status labels are standardized, text is trimmed and converted to uppercase, blank strings become NULL, and dates are safely converted.</p>
+  <div class="demo-tags"><span>CASE</span><span>UPPER</span><span>LTRIM / RTRIM</span><span>NULLIF</span><span>TRY_CONVERT</span></div>
+  <div class="code-panel"><div class="code-panel-head"><span>SQL SERVER · SYNTHETIC EXAMPLE</span><button type="button" class="copy-button" data-copy-target="sqlserver-standardize-overview">Copy example</button></div><pre><code id="sqlserver-standardize-overview">/*
+  SQL Server sample: prepare staging records for a consistent output format.
+  All rows and identifiers are fictional and stored in a table variable.
+  No production database or workplace schema is referenced.
+
+  Demonstrates:
+    - CASE for status mapping
+    - LTRIM/RTRIM and UPPER for text cleanup
+    - NULLIF for blank-to-NULL conversion
+    - TRY_CONVERT for safe date conversion
+*/
+DECLARE @ApplicationStaging TABLE (
+    branch_code       varchar(10)  NOT NULL,
+    record_ref        varchar(20)  NOT NULL,
+    is_inactive       bit          NOT NULL,
+    category_name     varchar(40)  NULL,
+    submitted_on      varchar(10)  NULL,
+    reference_note    varchar(40)  NULL
+);
+
+INSERT INTO @ApplicationStaging
+    (branch_code, record_ref, is_inactive, category_name, submitted_on, reference_note)
+VALUES
+    (&#x27;BR-001&#x27;, &#x27;DEMO-1001&#x27;, 0, &#x27; loan &#x27;,     &#x27;2026-12-01&#x27;, &#x27;&#x27;),
+    (&#x27;BR-002&#x27;, &#x27;DEMO-1002&#x27;, 1, &#x27;SAVINGS&#x27;,    &#x27;2026-12-02&#x27;, &#x27; verified &#x27;),
+    (&#x27;BR-003&#x27;, &#x27;DEMO-1003&#x27;, 0, &#x27;   &#x27;,        &#x27;2026-12-03&#x27;, &#x27;For review&#x27;);
+
+SELECT
+    branch_code,
+    record_ref,
+    CASE
+        WHEN is_inactive = 1 THEN &#x27;INACTIVE&#x27;
+        ELSE &#x27;ACTIVE&#x27;
+    END AS record_status,
+    UPPER(NULLIF(LTRIM(RTRIM(category_name)), &#x27;&#x27;)) AS normalized_category,
+    TRY_CONVERT(date, submitted_on, 23) AS submitted_date,
+    NULLIF(LTRIM(RTRIM(reference_note)), &#x27;&#x27;) AS reference_note
+FROM @ApplicationStaging
+ORDER BY record_ref;</code></pre></div>
+  <div class="table-scroll" role="region" aria-label="Synthetic SQL Server data standardization results" tabindex="0"><table class="demo-table"><thead><tr><th>Record ref</th><th>Status</th><th>Category</th><th>Submitted date</th><th>Reference note</th></tr></thead><tbody><tr><td>DEMO-1001</td><td>ACTIVE</td><td>LOAN</td><td>2026-12-01</td><td>NULL</td></tr><tr><td>DEMO-1002</td><td>INACTIVE</td><td>SAVINGS</td><td>2026-12-02</td><td>verified</td></tr><tr><td>DEMO-1003</td><td>ACTIVE</td><td>NULL</td><td>2026-12-03</td><td>For review</td></tr></tbody></table></div>
+</article>
+
+<article class="demo-panel demo-sql-panel">
+  <p class="eyebrow eyebrow-dark">POSTGRESQL · TRANSACTION REVIEW</p>
+  <h2>Combining current and historical transactions</h2>
+  <p>A separate sample shows how current and archived transaction rows can be combined with <code>UNION ALL</code>, grouped by account reference, and joined back to a small account list for review.</p>
+  <div class="demo-tags"><span>CTE</span><span>UNION ALL</span><span>LEFT JOIN</span><span>AGGREGATION</span><span>COALESCE</span></div>
+  <div class="code-panel"><div class="code-panel-head"><span>POSTGRESQL · SYNTHETIC EXAMPLE</span><button type="button" class="copy-button" data-copy-target="postgres-history-overview">Copy example</button></div><pre><code id="postgres-history-overview">/*
+  PostgreSQL sample: combine current and historical transactions for review.
+  All account references and values are fictional and generated in this query.
+  No production database or workplace schema is referenced.
+
+  Demonstrates:
+    - CTEs for readable query stages
+    - UNION ALL across current and historical data sources
+    - JOIN to an account reference list
+    - Conditional aggregation and COALESCE
+*/
+WITH account_demo (account_ref, branch_code) AS (
+    VALUES
+        (&#x27;DEMO-ACCOUNT-001&#x27;, &#x27;BR-001&#x27;),
+        (&#x27;DEMO-ACCOUNT-002&#x27;, &#x27;BR-002&#x27;),
+        (&#x27;DEMO-ACCOUNT-003&#x27;, &#x27;BR-003&#x27;)
+),
+current_transactions (account_ref, transaction_date, transaction_type, amount) AS (
+    VALUES
+        (&#x27;DEMO-ACCOUNT-001&#x27;, DATE &#x27;2026-11-25&#x27;, &#x27;PAYMENT&#x27;, 300.00::numeric),
+        (&#x27;DEMO-ACCOUNT-002&#x27;, DATE &#x27;2026-11-26&#x27;, &#x27;PAYMENT&#x27;, 150.00::numeric)
+),
+historical_transactions (account_ref, transaction_date, transaction_type, amount) AS (
+    VALUES
+        (&#x27;DEMO-ACCOUNT-001&#x27;, DATE &#x27;2026-10-25&#x27;, &#x27;PAYMENT&#x27;, 250.00::numeric),
+        (&#x27;DEMO-ACCOUNT-003&#x27;, DATE &#x27;2026-09-15&#x27;, &#x27;ADJUSTMENT&#x27;,  50.00::numeric)
+),
+all_transactions AS (
+    SELECT account_ref, transaction_date, transaction_type, amount
+    FROM current_transactions
+    UNION ALL
+    SELECT account_ref, transaction_date, transaction_type, amount
+    FROM historical_transactions
+),
+transaction_summary AS (
+    SELECT
+        account_ref,
+        COUNT(*) AS transaction_count,
+        SUM(CASE WHEN transaction_type = &#x27;PAYMENT&#x27; THEN amount ELSE 0 END) AS total_payments,
+        MAX(transaction_date) AS latest_transaction_date
+    FROM all_transactions
+    GROUP BY account_ref
+)
+SELECT
+    account.account_ref,
+    account.branch_code,
+    COALESCE(summary.transaction_count, 0) AS transaction_count,
+    COALESCE(summary.total_payments, 0.00) AS total_payments,
+    summary.latest_transaction_date
+FROM account_demo AS account
+LEFT JOIN transaction_summary AS summary
+    ON summary.account_ref = account.account_ref
+ORDER BY account.account_ref;</code></pre></div>
+</article>
+
+<h2 class="demo-section-title">Download the additional SQL examples</h2>
+<div class="download-grid">
+  <a class="download-tile" href="../assets/project-samples/postgresql-operational-reporting.sql" download><strong>PostgreSQL · Branch status report</strong><span>Download .sql ↧</span></a>
+  <a class="download-tile" href="../assets/project-samples/postgresql-transaction-history-review.sql" download><strong>PostgreSQL · Transaction history review</strong><span>Download .sql ↧</span></a>
+  <a class="download-tile" href="../assets/project-samples/sqlserver-field-standardization.sql" download><strong>SQL Server · Field standardization</strong><span>Download .sql ↧</span></a>
+</div>
+<p class="demo-note">These are independent portfolio examples based on common SQL patterns. All table names, record references, categories, and values are fictional. The original workplace screenshots, database connections, production schemas, and personal records are not included.</p>
+
+</div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="../index.html#home"><span class="brand-mark">JT</span><span>JAY-R TABUNAN<span class="brand-sub">IT PORTFOLIO</span></span></a><span>© <span id="year"></span> Jay-R Unite Tabunan</span><div class="footer-social"><a href="https://github.com/jayrtabunan" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/jayrtabunan/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:jayrtabunan24@gmail.com">Email</a></div><a href="../index.html#projects" class="back-top">BACK TO PROJECTS ↑</a></div></footer>
+</body>
+</html>

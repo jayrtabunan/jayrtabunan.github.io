@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102844">
+  <meta name="description" content="A CSV data-quality exercise with synthetic records and a Python validation script.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CSV Validation Demonstration | Jay-R Tabunan">
+  <meta property="og:description" content="A CSV data-quality exercise with synthetic records and a Python validation script.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <title>CSV Validation Demonstration | Jay-R Tabunan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../projects.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container nav-wrap">
+    <a class="brand" href="../index.html#home" aria-label="Jay-R Unite Tabunan home"><span class="brand-mark">JT</span><span>JAY-R TABUNAN<span class="brand-sub">IT PORTFOLIO</span></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="Main navigation"><a href="../index.html#about">About</a><a href="../index.html#skills">Skills</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#resume">Resume</a><a class="nav-cta" href="../index.html#contact">Contact</a></nav>
+  </div></header>
+  <main id="main" class="demo-main">
+    <section class="demo-hero"><div class="container">
+      <p class="eyebrow"><a href="../index.html#projects">PORTFOLIO</a> / TECHNICAL DEMONSTRATION</p>
+      <span class="demo-status">INDEPENDENT SAMPLE · SYNTHETIC DATA</span>
+      <h1>CSV import & data validation</h1>
+      <p class="demo-lead">A practical sample of checks that can be done before importing a CSV file into a staging or reporting workflow.</p>
+      <div class="demo-actions"><a class="button button-primary" href="../assets/project-samples/synthetic-import-sample.csv" download>Download sample CSV ↓</a><a class="button button-secondary demo-back" href="../index.html#projects">Back to portfolio</a></div>
+    </div></section>
+    <section class="section section-light"><div class="container demo-content">
+<div class="demo-columns"><article class="demo-panel"><p class="eyebrow eyebrow-dark">PURPOSE</p><h2>Check a file before it moves forward</h2><p>This exercise validates a small CSV using required-field checks, duplicate ID detection, date parsing, numeric validation, and a simple status rule.</p><ul class="demo-list"><li>Check required values and column headers.</li><li>Detect duplicate record IDs.</li><li>Validate date format and numeric amounts.</li><li>Write issues to a separate CSV report.</li></ul></article><article class="demo-panel"><p class="eyebrow eyebrow-dark">TOOLS</p><h2>What it demonstrates</h2><div class="demo-tags"><span>CSV</span><span>Python standard library</span><span>Validation</span><span>Issue reporting</span></div><p>No external packages or database access are required.</p></article></div>
+<h2 class="demo-section-title">Sample input</h2><div class="table-scroll" role="region" aria-label="CSV sample records" tabindex="0"><table class="demo-table"><thead><tr><th>Record ID</th><th>Unit</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>REC-001</td><td>UNIT-01</td><td>2026-11-01</td><td>1,500.00</td><td>POSTED</td></tr><tr><td>REC-002</td><td>UNIT-02</td><td>2026-11-01</td><td>850.00</td><td>POSTED</td></tr><tr><td>REC-003</td><td>UNIT-02</td><td>—</td><td>500.00</td><td>PENDING</td></tr><tr><td>REC-004</td><td>UNIT-03</td><td>2026-11-02</td><td>-25.00</td><td>POSTED</td></tr><tr><td>REC-002</td><td>UNIT-04</td><td>2026-11-03</td><td>300.00</td><td>PENDING</td></tr><tr><td>REC-006</td><td>—</td><td>2026-11-03</td><td>200.00</td><td>POSTED</td></tr></tbody></table></div>
+<h2 class="demo-section-title">Expected validation issues</h2><div class="table-scroll" role="region" aria-label="Expected CSV validation issues" tabindex="0"><table class="demo-table"><thead><tr><th>Row</th><th>Record</th><th>Field</th><th>Issue</th></tr></thead><tbody><tr><td>4</td><td>REC-003</td><td>transaction_date</td><td>Required value is missing</td></tr><tr><td>5</td><td>REC-004</td><td>amount</td><td>Amount must be zero or greater</td></tr><tr><td>6</td><td>REC-002</td><td>record_id</td><td>Duplicate record_id</td></tr><tr><td>7</td><td>REC-006</td><td>unit_code</td><td>Required value is missing</td></tr></tbody></table></div>
+<h2 class="demo-section-title">Run the checker</h2><ol class="demo-steps"><li>Download the CSV sample and Python validator.</li><li>Place both files in the same folder.</li><li>Run <code>python validate_demo_csv.py synthetic-import-sample.csv</code>.</li><li>Open the generated <code>validation-issues.csv</code> and compare it with the expected report.</li></ol>
+<div class="download-grid"><a class="download-tile" href="../assets/project-samples/synthetic-import-sample.csv" download><strong>Sample CSV</strong><span>Download .csv ↧</span></a><a class="download-tile" href="../assets/project-samples/validate_demo_csv.py" download><strong>Python validation script</strong><span>Download .py ↧</span></a><a class="download-tile" href="../assets/project-samples/validation-issues-expected.csv" download><strong>Expected issue report</strong><span>Download .csv ↧</span></a></div>
+<p class="demo-note">All input data is fictional. The script checks only the sample file supplied by the user and writes an issue report beside it.</p>
+</div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="../index.html#home"><span class="brand-mark">JT</span><span>JAY-R TABUNAN<span class="brand-sub">IT PORTFOLIO</span></span></a><span>© <span id="year"></span> Jay-R Unite Tabunan</span><div class="footer-social"><a href="https://github.com/jayrtabunan" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/jayrtabunan/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:jayrtabunan24@gmail.com">Email</a></div><a href="../index.html#projects" class="back-top">BACK TO PROJECTS ↑</a></div></footer>
+</body>
+</html>

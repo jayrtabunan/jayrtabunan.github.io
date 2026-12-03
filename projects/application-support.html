@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102844">
+  <meta name="description" content="A fictional application support case study showing a structured troubleshooting and documentation approach.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Application Support Walkthrough | Jay-R Tabunan">
+  <meta property="og:description" content="A fictional application support case study showing a structured troubleshooting and documentation approach.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <title>Application Support Walkthrough | Jay-R Tabunan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../projects.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container nav-wrap">
+    <a class="brand" href="../index.html#home" aria-label="Jay-R Unite Tabunan home"><span class="brand-mark">JT</span><span>JAY-R TABUNAN<span class="brand-sub">IT PORTFOLIO</span></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="Main navigation"><a href="../index.html#about">About</a><a href="../index.html#skills">Skills</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#resume">Resume</a><a class="nav-cta" href="../index.html#contact">Contact</a></nav>
+  </div></header>
+  <main id="main" class="demo-main">
+    <section class="demo-hero"><div class="container">
+      <p class="eyebrow"><a href="../index.html#projects">PORTFOLIO</a> / TECHNICAL DEMONSTRATION</p>
+      <span class="demo-status">INDEPENDENT SAMPLE · SYNTHETIC DATA</span>
+      <h1>Application support & troubleshooting</h1>
+      <p class="demo-lead">A step-by-step practice scenario that shows how to clarify an application issue, check the basics, document evidence, and escalate when needed.</p>
+      <div class="demo-actions"><a class="button button-primary" href="../assets/project-samples/application-support-practice-scenario.md" download>Download practice notes ↓</a><a class="button button-secondary demo-back" href="../index.html#projects">Back to portfolio</a></div>
+    </div></section>
+    <section class="section section-light"><div class="container demo-content">
+<div class="scenario-banner"><strong>Practice scenario — not an actual workplace incident</strong><p>A user reports that a business application sign-in page will not load. The example below shows how I would structure the investigation and support notes. It does not claim a real CARD incident, a confirmed root cause, or a completed resolution.</p></div>
+<div class="demo-columns"><article class="demo-panel"><p class="eyebrow eyebrow-dark">FIRST RESPONSE</p><h2>Understand the scope</h2><p>Start with the user's exact symptom, when it began, how many people are affected, and whether an important task is blocked. Avoid collecting passwords or unnecessary personal information.</p></article><article class="demo-panel"><p class="eyebrow eyebrow-dark">SUPPORT PRACTICE</p><h2>Check, document, escalate</h2><p>Use approved support tools, record what was checked, and escalate with enough technical detail for the next team to continue without repeating basic triage.</p></article></div>
+<h2 class="demo-section-title">Troubleshooting walkthrough</h2><div class="runbook-list"><details open><summary>1. Clarify the report</summary><p>Confirm the time the issue started, the exact error shown, the device and browser in use, and whether the problem affects one user or a wider group.</p></details><details><summary>2. Check the device and connection</summary><p>Confirm the device is operating normally and that the user can reach other approved services. Record the test results, not just “network checked”.</p></details><details><summary>3. Review account and access</summary><p>Using approved administrative tools, check whether the account is active and whether the expected role is assigned. Do not change privileges without authorization.</p></details><details><summary>4. Check the client session</summary><p>Follow the organization's approved browser and session troubleshooting process. Never ask the user to disclose a password or authentication code.</p></details><details><summary>5. Confirm the scope and service status</summary><p>Establish whether other users or units see the same behavior. Review only monitoring and logs available to your support role.</p></details><details><summary>6. Escalate with useful evidence</summary><p>Include the timestamp, impact, error text, steps already performed, and sanitized evidence. Exclude credentials, employee information, and customer/member records.</p></details><details><summary>7. Verify and close the loop</summary><p>After an authorized change or workaround, have the user repeat the original action. Record the cause and resolution only when they have been confirmed.</p></details></div>
+<h2 class="demo-section-title">Support note template</h2><div class="code-panel"><div class="code-panel-head"><span>GENERIC INCIDENT NOTE</span><button type="button" class="copy-button" data-copy-target="incident-note">Copy template</button></div><pre><code id="incident-note">Reference: DEMO-TICKET-001
+Reported issue: Sign-in page does not load
+Scope: [one user / multiple users / one unit]
+First observed: [date and time]
+Error message: [exact, sanitized text]
+Business impact: [what task is blocked]
+Checks performed: [steps and observed results]
+Escalated to: [team or support group, if applicable]
+Confirmed cause: [complete only when verified]
+Resolution and user retest: [complete only when verified]</code></pre></div>
+<div class="download-grid"><a class="download-tile" href="../assets/project-samples/application-support-practice-scenario.md" download><strong>Download practice scenario</strong><span>Markdown checklist ↧</span></a></div>
+<p class="demo-note">This is a general troubleshooting example. Actual procedures, access checks, escalation paths, and evidence handling must follow the employer's approved support process.</p>
+</div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="../index.html#home"><span class="brand-mark">JT</span><span>JAY-R TABUNAN<span class="brand-sub">IT PORTFOLIO</span></span></a><span>© <span id="year"></span> Jay-R Unite Tabunan</span><div class="footer-social"><a href="https://github.com/jayrtabunan" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/jayrtabunan/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:jayrtabunan24@gmail.com">Email</a></div><a href="../index.html#projects" class="back-top">BACK TO PROJECTS ↑</a></div></footer>
+</body>
+</html>

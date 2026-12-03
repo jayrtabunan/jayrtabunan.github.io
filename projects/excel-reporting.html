@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102844">
+  <meta name="description" content="An Excel workbook demonstration with synthetic records, XLOOKUP, summary formulas, and PivotTable instructions.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Excel Reporting Demonstration | Jay-R Tabunan">
+  <meta property="og:description" content="An Excel workbook demonstration with synthetic records, XLOOKUP, summary formulas, and PivotTable instructions.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <title>Excel Reporting Demonstration | Jay-R Tabunan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../projects.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container nav-wrap">
+    <a class="brand" href="../index.html#home" aria-label="Jay-R Unite Tabunan home"><span class="brand-mark">JT</span><span>JAY-R TABUNAN<span class="brand-sub">IT PORTFOLIO</span></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="Main navigation"><a href="../index.html#about">About</a><a href="../index.html#skills">Skills</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#resume">Resume</a><a class="nav-cta" href="../index.html#contact">Contact</a></nav>
+  </div></header>
+  <main id="main" class="demo-main">
+    <section class="demo-hero"><div class="container">
+      <p class="eyebrow"><a href="../index.html#projects">PORTFOLIO</a> / TECHNICAL DEMONSTRATION</p>
+      <span class="demo-status">INDEPENDENT SAMPLE · SYNTHETIC DATA</span>
+      <h1>Excel reporting & data consolidation</h1>
+      <p class="demo-lead">A sample workbook showing how raw rows can be organized, enriched with a lookup, and summarized for a simple operational report.</p>
+      <div class="demo-actions"><a class="button button-primary" href="../assets/project-samples/synthetic-excel-reporting-demo.xlsx" download>Download Excel workbook ↓</a><a class="button button-secondary demo-back" href="../index.html#projects">Back to portfolio</a></div>
+    </div></section>
+    <section class="section section-light"><div class="container demo-content">
+<div class="demo-columns"><article class="demo-panel"><p class="eyebrow eyebrow-dark">PURPOSE</p><h2>Turn raw rows into a useful summary</h2><p>The workbook uses fictional service-ticket records. A lookup formula adds an area to each row, then summary formulas count tickets by status and calculate the average resolution time where a value is available.</p><ul class="demo-list"><li>Use XLOOKUP to return an area from a lookup sheet.</li><li>Summarize ticket status with COUNTIF.</li><li>Calculate an average with AVERAGE.</li><li>Use the PivotTable guide to build a category/area summary.</li></ul></article><article class="demo-panel"><p class="eyebrow eyebrow-dark">WORKBOOK SHEETS</p><h2>What is included</h2><div class="demo-tags"><span>Raw_Data</span><span>Lookup</span><span>Summary</span><span>Pivot_Guide</span></div><p>The raw records are formatted as an Excel table. Formulas are set to recalculate when opened in Excel.</p></article></div>
+<h2 class="demo-section-title">Workbook layout</h2><div class="sheet-list"><div><b>01</b><span><strong>Raw_Data</strong><small>Eight fictional support tickets with an XLOOKUP formula in the Area column.</small></span></div><div><b>02</b><span><strong>Lookup</strong><small>Maps sample unit codes to generic areas.</small></span></div><div><b>03</b><span><strong>Summary</strong><small>Formula-driven ticket counts and a chart by status.</small></span></div><div><b>04</b><span><strong>Pivot_Guide</strong><small>Instructions for creating a PivotTable from the source data.</small></span></div></div>
+<h2 class="demo-section-title">Try a PivotTable</h2><ol class="demo-steps"><li>Select any cell in the Raw_Data table.</li><li>Choose Insert → PivotTable in Excel.</li><li>Place Area in Rows, Status in Columns, and Ticket_ID in Values (Count).</li><li>Optionally add Category as a filter to review one ticket category at a time.</li></ol>
+<div class="download-grid"><a class="download-tile" href="../assets/project-samples/synthetic-excel-reporting-demo.xlsx" download><strong>Excel reporting workbook</strong><span>Download .xlsx ↧</span></a><a class="download-tile" href="../assets/project-samples/README.md" download><strong>Sample file notes</strong><span>Download README ↧</span></a></div>
+<p class="demo-note">The workbook contains synthetic operational examples only. It includes PivotTable setup guidance, not a prebuilt PivotTable object.</p>
+</div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="../index.html#home"><span class="brand-mark">JT</span><span>JAY-R TABUNAN<span class="brand-sub">IT PORTFOLIO</span></span></a><span>© <span id="year"></span> Jay-R Unite Tabunan</span><div class="footer-social"><a href="https://github.com/jayrtabunan" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/jayrtabunan/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:jayrtabunan24@gmail.com">Email</a></div><a href="../index.html#projects" class="back-top">BACK TO PROJECTS ↑</a></div></footer>
+</body>
+</html>
