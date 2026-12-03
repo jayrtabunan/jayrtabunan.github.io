@@ -88,3 +88,18 @@
   .hero-profile-name{font-size:16px}
   .hero-profile-specialty{font-size:8px}
 }
+
+/* Slightly larger profile photo: desktop 96px, mobile 82px */
+.hero-profile-photo {
+  flex-basis: 96px;
+  width: 96px;
+  height: 96px;
+}
+
+@media (max-width: 680px) {
+  .hero-profile-photo {
+    flex-basis: 82px;
+    width: 82px;
+    height: 82px;
+  }
+}
