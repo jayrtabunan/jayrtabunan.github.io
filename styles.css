@@ -341,3 +341,362 @@
     margin-top: 22px;
   }
 }
+
+
+
+/* =========================================
+   HEADER THEME BUTTON
+========================================= */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-left: auto;
+  margin-right: 16px;
+}
+
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #567895;
+  border-radius: 7px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font-size: 19px;
+  transition: background .2s, transform .2s;
+}
+
+.theme-toggle:hover {
+  background: #244563;
+  transform: translateY(-2px);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid #80b9e8;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   PHILIPPINE DATE AND TIME
+========================================= */
+
+.local-clock {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0 0 22px;
+  padding: 11px 14px;
+  max-width: 100%;
+  border: 1px solid rgba(141, 190, 230, .25);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, .045);
+}
+
+.local-clock-label {
+  color: #91bce0;
+  font: 500 9px var(--mono);
+  letter-spacing: .1em;
+}
+
+.local-clock-values {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  color: #e9f3fc;
+  font: 500 12px var(--body);
+}
+
+#philippines-time {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.theme-dark {
+  --paper: #091827;
+  --ink: #e3edf6;
+  --muted: #a8bacb;
+  --line: #2b4156;
+
+  background: #091827;
+  color: #e3edf6;
+  color-scheme: dark;
+}
+
+body.theme-dark .section-light {
+  background: #0d2034;
+  color: #e3edf6;
+}
+
+body.theme-dark .section-light h2,
+body.theme-dark .section-light h3 {
+  color: #e8f1f8;
+}
+
+body.theme-dark .about-copy .large-copy {
+  color: #d6e3ef;
+}
+
+body.theme-dark .about-copy > p:not(.large-copy) {
+  color: #aebfd0;
+}
+
+body.theme-dark .about-note {
+  background: #142c43;
+  border-left-color: #71a9d8;
+  color: #c1d1df;
+}
+
+body.theme-dark .about-note strong {
+  color: #fff;
+}
+
+/* Tools */
+
+body.theme-dark .systems-panel {
+  background: #12283d;
+  border-color: #304961;
+}
+
+body.theme-dark .system-tags span {
+  background: #1a354e;
+  border-color: #385570;
+  color: #d4e5f3;
+}
+
+/* Project cards */
+
+body.theme-dark .project-card {
+  background: #12283d;
+  border-color: #304961;
+}
+
+body.theme-dark .project-body h3 {
+  color: #e6f0f8;
+}
+
+body.theme-dark .project-body p {
+  color: #b2c2d1;
+}
+
+body.theme-dark .project-meta,
+body.theme-dark .project-footer {
+  color: #9bb2c7;
+  border-color: #2b435a;
+}
+
+body.theme-dark .project-callout {
+  background: #18344c;
+  border-color: #365570;
+}
+
+body.theme-dark .project-callout strong {
+  color: #e6f0f8;
+}
+
+body.theme-dark .project-callout p {
+  color: #b2c2d1;
+}
+
+/* Work sample cards */
+
+body.theme-dark .snapshot-card {
+  background: #12283d;
+  border-color: #304961;
+}
+
+body.theme-dark .snapshot-card figcaption {
+  color: #dce8f2;
+}
+
+body.theme-dark .snapshot-card figcaption span {
+  color: #aebfd0;
+}
+
+/* Experience and education details */
+
+body.theme-dark .credentials-list {
+  border-color: #304961;
+}
+
+body.theme-dark .credentials-list article {
+  border-color: #304961;
+}
+
+body.theme-dark .credentials-list h3 {
+  color: #e6f0f8;
+}
+
+body.theme-dark .credentials-list p {
+  color: #b2c2d1;
+}
+
+/* Certificate cards */
+
+body.theme-dark .certificate-card {
+  background: #12283d;
+  border-color: #304961;
+}
+
+body.theme-dark .certificate-mark {
+  background: #1b3a55;
+  border-color: #385570;
+  color: #c8e1f5;
+}
+
+body.theme-dark .certificate-copy h3 {
+  color: #e6f0f8;
+}
+
+body.theme-dark .certificate-copy > p:last-child {
+  color: #b2c2d1;
+}
+
+body.theme-dark .certificate-preview {
+  background: #1b3a55;
+  border-color: #50799e;
+  color: #d6eafa;
+}
+
+body.theme-dark .education-document {
+  background: #12283d;
+  border-color: #304961;
+}
+
+body.theme-dark .education-copy h3 {
+  color: #e6f0f8;
+}
+
+body.theme-dark .education-copy p:last-child,
+body.theme-dark .credentials-note {
+  color: #aebfd0;
+}
+
+/* Resume card */
+
+body.theme-dark .resume-card {
+  background: #12283d;
+  border-color: #304961;
+  color: #e6f0f8;
+}
+
+body.theme-dark .resume-card strong {
+  color: #e6f0f8;
+}
+
+body.theme-dark .resume-card > span,
+body.theme-dark .resume-panel p:not(.eyebrow) {
+  color: #b2c2d1;
+}
+
+body.theme-dark .pdf-icon {
+  background: #1b3a55;
+  border-color: #50799e;
+  color: #d6eafa;
+}
+
+body.theme-dark .text-link {
+  color: #a8d4f5;
+}
+
+/* Theme button when dark mode is active */
+
+body.theme-dark .theme-toggle {
+  background: #244563;
+  border-color: #80b9e8;
+}
+
+/* =========================================
+   SUBTLE SNOWFALL EFFECT
+========================================= */
+
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12vh;
+  color: rgba(214, 235, 250, .78);
+  text-shadow: 0 0 6px rgba(255, 255, 255, .5);
+  user-select: none;
+  animation: snow-fall var(--snow-duration) linear var(--snow-delay) infinite;
+  will-change: transform;
+}
+
+.snow-dot {
+  position: absolute;
+  top: -10px;
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: rgba(190, 223, 246, .7);
+  box-shadow: 0 0 5px rgba(255, 255, 255, .4);
+  animation: snow-fall var(--snow-duration) linear var(--snow-delay) infinite;
+  will-change: transform;
+}
+
+@keyframes snow-fall {
+  from {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+
+  to {
+    transform: translate3d(var(--snow-drift), 110vh, 0) rotate(360deg);
+  }
+}
+
+/* Respect accessibility settings */
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-layer {
+    display: none;
+  }
+
+  .theme-toggle {
+    transition: none;
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 680px) {
+  .header-actions {
+    margin-left: auto;
+    margin-right: 0;
+    gap: 7px;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .local-clock {
+    margin-bottom: 19px;
+    padding: 10px 12px;
+  }
+
+  .local-clock-label {
+    font-size: 8px;
+  }
+
+  .local-clock-values {
+    font-size: 11px;
+    gap: 7px;
+  }
+}
