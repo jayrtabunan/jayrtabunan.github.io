@@ -55,15 +55,29 @@
   </style>
 </head>
 <body>
+  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="#home" aria-label="Jay-R Unite Tabunan home">
         <span class="brand-mark">JT</span>
        <span>JAY-R TABUNAN</span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="header-actions">
+  <button
+    class="theme-toggle"
+    id="theme-toggle"
+    type="button"
+    aria-label="Switch to dark mode"
+    aria-pressed="false"
+    title="Switch to dark mode"
+  >
+    <span aria-hidden="true">🌙</span>
+  </button>
+
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+    <span></span><span></span><span></span>
+  </button>
+</div>
       <nav class="nav" id="primary-nav" aria-label="Main navigation">
         <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
         <a href="#experience">Experience</a><a href="#credentials">Certificates</a><a href="#resume">Resume</a><a class="nav-cta" href="#contact">Contact</a>
