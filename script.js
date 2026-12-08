@@ -45,50 +45,55 @@ if (menuButton && navigation) {
   });
 }
 
-
 /* =========================================
-   PHILIPPINE DATE AND LIVE CLOCK
+   AUTOMATIC VISITOR-LOCAL DATE AND TIME
 ========================================= */
 
-const philippinesDate = document.querySelector("#philippines-date");
-const philippinesTime = document.querySelector("#philippines-time");
+const localDate = document.querySelector("#philippines-date");
+const localTime = document.querySelector("#philippines-time");
+const localClockLabel = document.querySelector("#local-clock-label");
 
-const philippinesTimezone = "Asia/Manila";
+// Detect the timezone configured on the visitor's device.
+const visitorTimezone =
+  Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 
-const dateFormatter = new Intl.DateTimeFormat("en-PH", {
-  timeZone: philippinesTimezone,
+const localDateFormatter = new Intl.DateTimeFormat("en", {
+  timeZone: visitorTimezone,
   weekday: "long",
   month: "long",
   day: "numeric",
   year: "numeric"
 });
 
-const timeFormatter = new Intl.DateTimeFormat("en-PH", {
-  timeZone: philippinesTimezone,
+const localTimeFormatter = new Intl.DateTimeFormat("en", {
+  timeZone: visitorTimezone,
   hour: "numeric",
   minute: "2-digit",
   second: "2-digit",
   hour12: true
 });
 
-function updatePhilippineClock() {
+function updateLocalClock() {
   const now = new Date();
 
-  if (philippinesDate) {
-    philippinesDate.textContent = dateFormatter.format(now);
-    philippinesDate.dateTime = now.toISOString();
+  if (localDate) {
+    localDate.textContent = localDateFormatter.format(now);
+    localDate.dateTime = now.toISOString();
   }
 
-  if (philippinesTime) {
-    philippinesTime.textContent = timeFormatter.format(now);
-    philippinesTime.dateTime = now.toISOString();
+  if (localTime) {
+    localTime.textContent = localTimeFormatter.format(now);
+    localTime.dateTime = now.toISOString();
+  }
+
+  if (localClockLabel) {
+    localClockLabel.textContent =
+      `📍 YOUR LOCAL TIME · ${visitorTimezone}`;
   }
 }
 
-if (philippinesDate || philippinesTime) {
-  updatePhilippineClock();
-  window.setInterval(updatePhilippineClock, 1000);
-}
+updateLocalClock();
+window.setInterval(updateLocalClock, 1000);
 
 /* =========================================
    DARK MODE TOGGLE
