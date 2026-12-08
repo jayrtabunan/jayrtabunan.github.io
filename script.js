@@ -225,3 +225,134 @@ document.querySelectorAll("[data-copy-target]").forEach((button) => {
     window.setTimeout(() => { button.textContent = originalLabel; }, 1800);
   });
 });
+
+
+/* =========================================
+   PORTFOLIO NAVIGATION AND SCROLL EFFECTS
+========================================= */
+
+(() => {
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  /* Highlight the currently viewed navigation section */
+  const nav = document.querySelector(".nav");
+
+  if (nav && "IntersectionObserver" in window) {
+    const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
+
+    const sectionTargets = navLinks
+      .map((link) => ({
+        link,
+        target: document.querySelector(link.getAttribute("href"))
+      }))
+      .filter((item) => item.target);
+
+    const activeObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          sectionTargets.forEach(({ link, target }) => {
+            const isActive = target === entry.target;
+
+            link.classList.toggle("is-active", isActive);
+
+            if (isActive) {
+              link.setAttribute("aria-current", "location");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+        });
+      },
+      {
+        rootMargin: "-25% 0px -65% 0px",
+        threshold: 0
+      }
+    );
+
+    sectionTargets.forEach(({ target }) => {
+      activeObserver.observe(target);
+    });
+  }
+
+  /* Reveal cards and section content while scrolling */
+  const revealSelectors = [
+    ".section-heading",
+    ".about-copy",
+    ".skill-card",
+    ".systems-panel",
+    ".work-samples-heading",
+    ".project-card",
+    ".snapshot-card",
+    ".timeline-item",
+    ".credentials-intro",
+    ".certificate-card",
+    ".education-document",
+    ".resume-panel > div",
+    ".contact-inner > *"
+  ];
+
+  const revealElements = document.querySelectorAll(
+    revealSelectors.join(",")
+  );
+
+  if (
+    !reduceMotion &&
+    "IntersectionObserver" in window
+  ) {
+    revealElements.forEach((element, index) => {
+      element.classList.add("scroll-reveal");
+      element.style.setProperty(
+        "--reveal-delay",
+        `${(index % 4) * 70}ms`
+      );
+    });
+
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.08,
+        rootMargin: "0px 0px -35px 0px"
+      }
+    );
+
+    revealElements.forEach((element) => {
+      revealObserver.observe(element);
+    });
+  }
+
+  /* Top reading progress indicator */
+  function updateScrollProgress() {
+    const scrollableHeight =
+      document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress = scrollableHeight > 0
+      ? (window.scrollY / scrollableHeight) * 100
+      : 0;
+
+    document.documentElement.style.setProperty(
+      "--scroll-progress",
+      `${Math.min(100, Math.max(0, progress))}%`
+    );
+  }
+
+  updateScrollProgress();
+
+  window.addEventListener(
+    "scroll",
+    updateScrollProgress,
+    { passive: true }
+  );
+
+  window.addEventListener("resize", updateScrollProgress);
+})();
