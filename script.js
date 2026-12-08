@@ -151,43 +151,65 @@ if (themeButton) {
 }
 
 /* =========================================
-   SUBTLE SNOWFLAKE AND SNOW PARTICLES
+   SNOWFALL TOGGLE
 ========================================= */
 
 const snowLayer = document.querySelector("#snow-layer");
+const snowButton = document.querySelector("#snow-toggle");
+
 const reducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
 
-if (snowLayer && !reducedMotion) {
-  const isMobile = window.matchMedia("(max-width: 680px)").matches;
+const snowSymbols = ["❄", "❅", "❆"];
 
+let snowEnabled = true;
+
+try {
+  snowEnabled =
+    localStorage.getItem("jayr-portfolio-snow") !== "off";
+} catch (error) {
+  snowEnabled = true;
+}
+
+/* Create snowfall particles */
+
+function createSnowfall() {
+  if (!snowLayer || reducedMotion || !snowEnabled) return;
+
+  snowLayer.replaceChildren();
+
+  const isMobile = window.matchMedia("(max-width: 680px)").matches;
   const flakeCount = isMobile ? 6 : 12;
   const snowDotCount = isMobile ? 10 : 18;
-  const snowSymbols = ["❄", "❅", "❆"];
 
-  function addSnowElement(className, index, total) {
+  function addSnowElement(className, index) {
     const element = document.createElement("span");
 
     element.className = className;
     element.setAttribute("aria-hidden", "true");
 
     element.style.left = `${Math.random() * 100}%`;
+
     element.style.setProperty(
       "--snow-duration",
       `${14 + Math.random() * 16}s`
     );
+
     element.style.setProperty(
       "--snow-delay",
       `${-(Math.random() * 25)}s`
     );
+
     element.style.setProperty(
       "--snow-drift",
       `${Math.round(Math.random() * 60 - 30)}px`
     );
 
     if (className === "snowflake") {
-      element.textContent = snowSymbols[index % snowSymbols.length];
+      element.textContent =
+        snowSymbols[index % snowSymbols.length];
+
       element.style.fontSize = `${9 + Math.random() * 10}px`;
     } else {
       element.style.setProperty(
@@ -200,13 +222,90 @@ if (snowLayer && !reducedMotion) {
   }
 
   for (let i = 0; i < flakeCount; i++) {
-    addSnowElement("snowflake", i, flakeCount);
+    addSnowElement("snowflake", i);
   }
 
   for (let i = 0; i < snowDotCount; i++) {
-    addSnowElement("snow-dot", i, snowDotCount);
+    addSnowElement("snow-dot", i);
   }
 }
+
+/* Update the button appearance and accessibility label */
+
+function updateSnowButton() {
+  if (!snowButton) return;
+
+  const icon = snowButton.querySelector("span");
+
+  if (reducedMotion) {
+    snowButton.disabled = true;
+    snowButton.setAttribute("aria-pressed", "false");
+    snowButton.setAttribute(
+      "aria-label",
+      "Snowfall disabled by reduced motion settings"
+    );
+    snowButton.title =
+      "Snowfall disabled by reduced motion settings";
+
+    if (icon) icon.textContent = "🌬️";
+    return;
+  }
+
+  snowButton.disabled = false;
+  snowButton.setAttribute(
+    "aria-pressed",
+    String(snowEnabled)
+  );
+
+  const label = snowEnabled
+    ? "Turn snowfall off"
+    : "Turn snowfall on";
+
+  snowButton.setAttribute("aria-label", label);
+  snowButton.title = label;
+
+  if (icon) {
+    icon.textContent = snowEnabled ? "❄️" : "🌬️";
+  }
+}
+
+/* Start or stop snowfall */
+
+function applySnowfall() {
+  if (!snowLayer) return;
+
+  if (snowEnabled && !reducedMotion) {
+    createSnowfall();
+  } else {
+    snowLayer.replaceChildren();
+  }
+
+  updateSnowButton();
+}
+
+/* Button interaction */
+
+if (snowButton) {
+  snowButton.addEventListener("click", () => {
+    if (reducedMotion) return;
+
+    snowEnabled = !snowEnabled;
+
+    try {
+      localStorage.setItem(
+        "jayr-portfolio-snow",
+        snowEnabled ? "on" : "off"
+      );
+    } catch (error) {
+      // Snow toggle still works without saved preferences.
+    }
+
+    applySnowfall();
+  });
+}
+
+applySnowfall();
+
 
 
 // Copy buttons are used on the technical demonstration pages.
