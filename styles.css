@@ -980,3 +980,30 @@ body.theme-dark .certificate-card:hover {
     transform: none;
   }
 }
+
+/* Snowfall toggle button */
+
+.snow-toggle {
+  transition:
+    background .25s ease,
+    transform .25s ease,
+    opacity .25s ease;
+}
+
+.snow-toggle:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+body.theme-dark .snow-toggle {
+  border-color: #50799e;
+}
+
+@media (max-width: 680px) {
+  .snow-toggle,
+  .theme-toggle {
+    width: 35px;
+    height: 35px;
+    font-size: 17px;
+  }
+}
